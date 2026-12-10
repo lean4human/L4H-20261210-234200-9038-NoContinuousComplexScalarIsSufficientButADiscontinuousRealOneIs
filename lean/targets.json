@@ -24,6 +24,30 @@
           "value": "它排除了用单个复标量取代三个实变量的可能（LHG §6.1），并表明连续性对下界是本质的。\n\n对 (i)，对实部与虚部（它们是可容许实变量）应用主定理，得到公共手性零点。对 (ii)，取充分三元组（LHG §5.1）的第一个非零分量，它不变、奇、不连续，且在每个手性事件上非零。"
         }
       },
+      "review": {
+        "boundary_cases": "Real scalars are the special case of zero imaginary part of (i).",
+        "correspondence": {
+          "conclusion": "(i) a chiral zero exists; (ii) a discontinuous sufficient single real variable exists.",
+          "correspondence": "Part (i) states that every ContinuousOn, G-invariant, parity-odd f : Event → ℂ has a zero at a chiral event of Ω. The real case is the trivial special case via ℝ ↪ ℂ, as the source notes. Part (ii) asserts a G-invariant, parity-odd real f (with no continuity requirement) that is nonzero at every chiral event of Ω. That is precisely 'if continuity is dropped, one real variable is sufficient'. Both parts are asserted for Ω_all and Ω_coll ('either four-momentum domain'), and the definitions are shared with c1.",
+          "definitions": "As in c1: $\\Omega_{all}$, $\\Omega_{coll}$, $G$, parity, chirality. A complex scalar $f:\\Omega\\to\\mathbb C$ is continuous invariant parity-odd if continuous on $\\Omega$, $G$-invariant and $f(\\mathcal Pe)=-f(e)$. Sufficient: no zero on a chiral event.",
+          "hypotheses": "(i) continuity, invariance, oddness. (ii) none (existence claim).",
+          "reviewer": "site-review-gcMDc2z9ohh4D58pedRhWqecKtKmATBNNyTsL3VOZSs",
+          "scope": "Original curated target direct-650f36cd2ac9a8d8b1f44d90 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "With $\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$, $G$, parity and chirality as in the main theorem: (i) every continuous, $G$-invariant, parity-odd $f:\\Omega\\to\\mathbb C$ (so $f(\\mathcal Pe)=-f(e)$) vanishes at some chiral event of $\\Omega$; in particular no continuous real or complex scalar is sufficient. (ii) Without continuity, there is a $G$-invariant parity-odd $f:\\Omega\\to\\mathbb R$ with $f(e)\\ne0$ for every chiral $e\\in\\Omega$."
+        },
+        "dependencies": "c1 applied to real and imaginary parts; LHG §5.1 sufficient triples and the construction (226) of LHG §6.1.1 for the discontinuous variable.",
+        "domains": "$\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$; $f:\\Omega\\to\\mathbb C$ (first part), $f:\\Omega\\to\\mathbb R$ (second part).",
+        "evidence": {
+          "audit_sha256": "70fdb4ed314bba6e171453e35964affd0244a09930da1292f65a88bc39660b24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7ae0773faa68d4b733fffb8e72f8bf62c7bedd96a23092f0cd9a41bc4358c0c"
+        },
+        "nonvacuity": "(i) continuous invariant odd complex scalars exist (e.g. $X_1+iX_2$ from LHG triples, or 0); (ii) is an existence statement whose witness is the 'first nonzero component' of a sufficient triple (LHG §6.1.1 (226)).",
+        "preparer": "site-publication-87d76b80db3c7d750d3bd3a600736c900adb6893",
+        "reviewer": "site-review-gcMDc2z9ohh4D58pedRhWqecKtKmATBNNyTsL3VOZSs",
+        "source_sha256": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803",
+        "target_digest": "947561c5a9023996741e88ec6f5e0aeea61ef05f7433f58fbe1fcc75157ccbb8"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "87d76b80db3c7d750d3bd3a600736c900adb6893",
         "sha256": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "947561c5a9023996741e88ec6f5e0aeea61ef05f7433f58fbe1fcc75157ccbb8"
     }
   }
