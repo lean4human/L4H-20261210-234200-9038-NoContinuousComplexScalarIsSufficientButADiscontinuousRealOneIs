@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "With $\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$, $G$, parity and chirality as in the main theorem: (i) every continuous, $G$-invariant, parity-odd $f:\\Omega\\to\\mathbb C$ (so $f(\\mathcal Pe)=-f(e)$) vanishes at some chiral event of $\\Omega$; in particular no continuous real or complex scalar is sufficient. (ii) Without continuity, there is a $G$-invariant parity-odd $f:\\Omega\\to\\mathbb R$ with $f(e)\\ne0$ for every chiral $e\\in\\Omega$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Matrix\n\n-- Source §1: Minkowski product x·y = x⁰y⁰ - x¹y¹ - x²y² - x³y³.\ndef mdot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\n-- Source §1: V₊ = {x ∈ ℝ⁴ : x⁰ ≥ 0, x² ≥ 0}.\ndef Vplus (x : Fin 4 → ℝ) : Prop :=\n  0 ≤ x 0 ∧ 0 ≤ mdot x x\n\ndef eta : Matrix (Fin 4) (Fin 4) ℝ :=\n  Matrix.diagonal ![1, -1, -1, -1]\n\n-- SO⁺(1,3).\ndef SOplus : Set (Matrix (Fin 4) (Fin 4) ℝ) :=\n  {Λ | Λᵀ * eta * Λ = eta ∧ Λ.det = 1 ∧ 0 < Λ 0 0}\n\n-- Source §1: parity 𝒫x = (x⁰,-x¹,-x²,-x³).\ndef parity (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  fun μ => if μ = 0 then x μ else -x μ\n\ndef parityEv {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => parity (e i)\n\ndef act {m : ℕ} (Λ : Matrix (Fin 4) (Fin 4) ℝ) (σ : Equiv.Perm (Fin m))\n    (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => Λ *ᵥ e (σ i)\n\n-- Source §1: chirality.\ndef chiralWrt {m : ℕ} (H : Set (Equiv.Perm (Fin m))) (e : Fin m → Fin 4 → ℝ) : Prop :=\n  ∀ Λ ∈ SOplus, ∀ σ ∈ H, act Λ σ e ≠ parityEv e\n\n-- S₂(pq) × S₂(ab) on slots (p,q,a,b) = (0,1,2,3).\ndef pairPerms : Set (Equiv.Perm (Fin 4)) :=\n  {σ | ∀ i : Fin 4, ((σ i : ℕ) < 2 ↔ (i : ℕ) < 2)}\n\ndef allEvents : Set (Fin 4 → Fin 4 → ℝ) :=\n  {e | ∀ i, Vplus (e i)}\n\n-- Ω_coll.\ndef collEvents : Set (Fin 4 → Fin 4 → ℝ) :=\n  {e | e ∈ allEvents ∧ mdot (e 0) (e 0) * mdot (e 1) (e 1) < (mdot (e 0) (e 1)) ^ 2}\n\n-- G-invariance and parity oddness on Ω, for a variable with values in a ring R.\ndef invOdd {R : Type} [Neg R] (Ω : Set (Fin 4 → Fin 4 → ℝ))\n    (f : (Fin 4 → Fin 4 → ℝ) → R) : Prop :=\n  (∀ e ∈ Ω, ∀ Λ ∈ SOplus, ∀ σ ∈ pairPerms, f (act Λ σ e) = f e) ∧\n  (∀ e ∈ Ω, f (parityEv e) = -f e)\n\ndef scalarStatement (Ω : Set (Fin 4 → Fin 4 → ℝ)) : Prop :=\n  -- a continuous invariant parity-odd complex scalar vanishes on some chiral event\n  (∀ f : (Fin 4 → Fin 4 → ℝ) → ℂ, ContinuousOn f Ω → invOdd Ω f →\n      ∃ e ∈ Ω, chiralWrt pairPerms e ∧ f e = 0) ∧\n  -- without continuity, one invariant parity-odd real variable is sufficient\n  (∃ f : (Fin 4 → Fin 4 → ℝ) → ℝ, invOdd Ω f ∧\n      ∀ e ∈ Ω, chiralWrt pairPerms e → f e ≠ 0)\n\ndef wishpool_target_prop : Prop :=\n  scalarStatement allEvents ∧ scalarStatement collEvents\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-87d76b80db3c7d750d3bd3a600736c900adb6893",
+  "reading": {
+    "en": {
+      "contribution": "For (i), apply the main theorem to the real and imaginary parts, which are admissible real variables, and get a common chiral zero. For (ii), take the first nonzero component of a sufficient triple (the LHG §5.1 triples), which is invariant and odd, discontinuous, and nonzero at every chiral event.",
+      "credit": "Part (i) is by Haobo Ma and Wenlin Zhang. The discontinuous construction in (ii) is from Lester, Haddadin and Gripaios, §6.1.1 (226), reproduced by the authors.",
+      "motivation": "It rules out the alternative of a single complex scalar replacing three real variables (LHG §6.1) and shows continuity is essential for the lower bound.",
+      "statement": "With $\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$, $G$, parity and chirality as in the main theorem: (i) every continuous, $G$-invariant, parity-odd $f:\\Omega\\to\\mathbb C$ (so $f(\\mathcal Pe)=-f(e)$) vanishes at some chiral event of $\\Omega$; in particular no continuous real or complex scalar is sufficient. (ii) Without continuity, there is a $G$-invariant parity-odd $f:\\Omega\\to\\mathbb R$ with $f(e)\\ne0$ for every chiral $e\\in\\Omega$.",
+      "title": "No continuous complex scalar is sufficient, but a discontinuous real one is"
+    },
+    "zh": {
+      "contribution": "对 (i)，对实部与虚部（它们是可容许实变量）应用主定理，得到公共手性零点。对 (ii)，取充分三元组（LHG §5.1）的第一个非零分量，它不变、奇、不连续，且在每个手性事件上非零。",
+      "credit": "(i) 由 Haobo Ma 与 Wenlin Zhang 证明；(ii) 中的不连续构造来自 Lester、Haddadin 与 Gripaios 的 §6.1.1 (226)，由作者重述。",
+      "motivation": "它排除了用单个复标量取代三个实变量的可能（LHG §6.1），并表明连续性对下界是本质的。",
+      "statement": "设 $\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$，$G$、宇称与手性同主定理。(i) 每个连续、$G$-不变、奇宇称（$f(\\mathcal Pe)=-f(e)$）的 $f:\\Omega\\to\\mathbb C$ 在 $\\Omega$ 的某个手性事件上为零；特别地，没有连续的实或复标量是充分的。(ii) 若不要求连续，则存在 $G$-不变的奇宇称 $f:\\Omega\\to\\mathbb R$，对 $\\Omega$ 中每个手性事件 $e$ 都有 $f(e)\\ne0$。",
+      "title": "连续复标量不能充分，但不连续实变量可以"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234200-9038-NoContinuousComplexScalarIsSufficientButADiscontinuousRealOneIs",
+  "review_scope": {
+    "boundary_cases": "Real scalars are the special case of zero imaginary part of (i).",
+    "correspondence": {
+      "conclusion": "(i) a chiral zero exists; (ii) a discontinuous sufficient single real variable exists.",
+      "correspondence": "Part (i) states that every ContinuousOn, G-invariant, parity-odd f : Event → ℂ has a zero at a chiral event of Ω. The real case is the trivial special case via ℝ ↪ ℂ, as the source notes. Part (ii) asserts a G-invariant, parity-odd real f (with no continuity requirement) that is nonzero at every chiral event of Ω. That is precisely 'if continuity is dropped, one real variable is sufficient'. Both parts are asserted for Ω_all and Ω_coll ('either four-momentum domain'), and the definitions are shared with c1.",
+      "definitions": "As in c1: $\\Omega_{all}$, $\\Omega_{coll}$, $G$, parity, chirality. A complex scalar $f:\\Omega\\to\\mathbb C$ is continuous invariant parity-odd if continuous on $\\Omega$, $G$-invariant and $f(\\mathcal Pe)=-f(e)$. Sufficient: no zero on a chiral event.",
+      "hypotheses": "(i) continuity, invariance, oddness. (ii) none (existence claim).",
+      "reviewer": "site-review-gcMDc2z9ohh4D58pedRhWqecKtKmATBNNyTsL3VOZSs",
+      "scope": "Original curated target direct-650f36cd2ac9a8d8b1f44d90 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "With $\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$, $G$, parity and chirality as in the main theorem: (i) every continuous, $G$-invariant, parity-odd $f:\\Omega\\to\\mathbb C$ (so $f(\\mathcal Pe)=-f(e)$) vanishes at some chiral event of $\\Omega$; in particular no continuous real or complex scalar is sufficient. (ii) Without continuity, there is a $G$-invariant parity-odd $f:\\Omega\\to\\mathbb R$ with $f(e)\\ne0$ for every chiral $e\\in\\Omega$."
+    },
+    "dependencies": "c1 applied to real and imaginary parts; LHG §5.1 sufficient triples and the construction (226) of LHG §6.1.1 for the discontinuous variable.",
+    "domains": "$\\Omega\\in\\{\\Omega_{all},\\Omega_{coll}\\}$; $f:\\Omega\\to\\mathbb C$ (first part), $f:\\Omega\\to\\mathbb R$ (second part).",
+    "nonvacuity": "(i) continuous invariant odd complex scalars exist (e.g. $X_1+iX_2$ from LHG triples, or 0); (ii) is an existence statement whose witness is the 'first nonzero component' of a sufficient triple (LHG §6.1.1 (226)).",
+    "preparer": "site-publication-87d76b80db3c7d750d3bd3a600736c900adb6893",
+    "reviewer": "site-review-gcMDc2z9ohh4D58pedRhWqecKtKmATBNNyTsL3VOZSs",
+    "source_sha256": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803",
+    "target_digest": "947561c5a9023996741e88ec6f5e0aeea61ef05f7433f58fbe1fcc75157ccbb8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 253–256",
+    "path": "README.md",
+    "prior_credit": "Part (i) is by Haobo Ma and Wenlin Zhang. The discontinuous construction in (ii) is from Lester, Haddadin and Gripaios, §6.1.1 (226), reproduced by the authors.",
+    "revision": "87d76b80db3c7d750d3bd3a600736c900adb6893",
+    "sha256": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803"
+  },
+  "source_digest": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803",
+  "sources": {
+    "README.md": {
+      "sha256": "ab693c7bbd141db9752ca4a6a25fcb0b5f654f30f853a1350efe00a01a60a803"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n-- Source §1: Minkowski product x·y = x⁰y⁰ - x¹y¹ - x²y² - x³y³.\ndef mdot (x y : Fin 4 → ℝ) : ℝ :=\n  x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3\n\n-- Source §1: V₊ = {x ∈ ℝ⁴ : x⁰ ≥ 0, x² ≥ 0}.\ndef Vplus (x : Fin 4 → ℝ) : Prop :=\n  0 ≤ x 0 ∧ 0 ≤ mdot x x\n\ndef eta : Matrix (Fin 4) (Fin 4) ℝ :=\n  Matrix.diagonal ![1, -1, -1, -1]\n\n-- SO⁺(1,3).\ndef SOplus : Set (Matrix (Fin 4) (Fin 4) ℝ) :=\n  {Λ | Λᵀ * eta * Λ = eta ∧ Λ.det = 1 ∧ 0 < Λ 0 0}\n\n-- Source §1: parity 𝒫x = (x⁰,-x¹,-x²,-x³).\ndef parity (x : Fin 4 → ℝ) : Fin 4 → ℝ :=\n  fun μ => if μ = 0 then x μ else -x μ\n\ndef parityEv {m : ℕ} (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => parity (e i)\n\ndef act {m : ℕ} (Λ : Matrix (Fin 4) (Fin 4) ℝ) (σ : Equiv.Perm (Fin m))\n    (e : Fin m → Fin 4 → ℝ) : Fin m → Fin 4 → ℝ :=\n  fun i => Λ *ᵥ e (σ i)\n\n-- Source §1: chirality.\ndef chiralWrt {m : ℕ} (H : Set (Equiv.Perm (Fin m))) (e : Fin m → Fin 4 → ℝ) : Prop :=\n  ∀ Λ ∈ SOplus, ∀ σ ∈ H, act Λ σ e ≠ parityEv e\n\n-- S₂(pq) × S₂(ab) on slots (p,q,a,b) = (0,1,2,3).\ndef pairPerms : Set (Equiv.Perm (Fin 4)) :=\n  {σ | ∀ i : Fin 4, ((σ i : ℕ) < 2 ↔ (i : ℕ) < 2)}\n\ndef allEvents : Set (Fin 4 → Fin 4 → ℝ) :=\n  {e | ∀ i, Vplus (e i)}\n\n-- Ω_coll.\ndef collEvents : Set (Fin 4 → Fin 4 → ℝ) :=\n  {e | e ∈ allEvents ∧ mdot (e 0) (e 0) * mdot (e 1) (e 1) < (mdot (e 0) (e 1)) ^ 2}\n\n-- G-invariance and parity oddness on Ω, for a variable with values in a ring R.\ndef invOdd {R : Type} [Neg R] (Ω : Set (Fin 4 → Fin 4 → ℝ))\n    (f : (Fin 4 → Fin 4 → ℝ) → R) : Prop :=\n  (∀ e ∈ Ω, ∀ Λ ∈ SOplus, ∀ σ ∈ pairPerms, f (act Λ σ e) = f e) ∧\n  (∀ e ∈ Ω, f (parityEv e) = -f e)\n\ndef scalarStatement (Ω : Set (Fin 4 → Fin 4 → ℝ)) : Prop :=\n  -- a continuous invariant parity-odd complex scalar vanishes on some chiral event\n  (∀ f : (Fin 4 → Fin 4 → ℝ) → ℂ, ContinuousOn f Ω → invOdd Ω f →\n      ∃ e ∈ Ω, chiralWrt pairPerms e ∧ f e = 0) ∧\n  -- without continuity, one invariant parity-odd real variable is sufficient\n  (∃ f : (Fin 4 → Fin 4 → ℝ) → ℝ, invOdd Ω f ∧\n      ∀ e ∈ Ω, chiralWrt pairPerms e → f e ≠ 0)\n\ndef wishpool_target_prop : Prop :=\n  scalarStatement allEvents ∧ scalarStatement collEvents\n",
+    "state": "preparing",
+    "target_digest": "947561c5a9023996741e88ec6f5e0aeea61ef05f7433f58fbe1fcc75157ccbb8"
+  },
+  "target_id": "proposition"
+}
